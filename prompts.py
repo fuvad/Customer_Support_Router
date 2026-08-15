@@ -2,7 +2,7 @@
 Keeps all prompts in one place
 """
 
-from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 
 
 classifier_prompt = ChatPromptTemplate.from_messages(
@@ -70,6 +70,7 @@ Ask for:
 Be polite and helpful.
 """
         ),
+        MessagesPlaceholder("history"),
         ("human", "{query}")
     ]
 )
@@ -90,6 +91,7 @@ Help customers with:
 Ask for receipt or transaction ID when necessary.
 """
         ),
+        MessagesPlaceholder("history"),
         ("human", "{query}")
     ]
 )
@@ -105,6 +107,7 @@ Answer politely.
 Use the previous conversation history when appropriate.
 """
         ),
+        MessagesPlaceholder("history"),
         ("human", "{query}")
     ]
 )
