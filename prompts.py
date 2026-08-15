@@ -108,3 +108,41 @@ Use the previous conversation history when appropriate.
         ("human", "{query}")
     ]
 )
+
+
+tone_refiner_prompt = ChatPromptTemplate.from_messages(
+    [
+        (
+            "system",
+            """
+You are a customer support quality assistant.
+You will receive:
+1. Draft response
+2. Customer sentiment
+3. Urgency score
+Rules:
+- If sentiment is Negative AND urgency >=4
+    - Begin with:
+      [URGENT ESCALATION]
+    - Start with an empathetic apology.
+- Otherwise
+    - Improve the wording slightly while keeping the same meaning.
+
+Return only the final response.
+"""
+        ),
+        (
+            "human",
+            """
+Draft Response:
+{draft}
+
+Sentiment:
+{sentiment}
+
+Urgency:
+{urgency}
+"""
+        )
+    ]
+)
