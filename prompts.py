@@ -53,3 +53,58 @@ Return ONLY JSON.
         ("human", "{query}")
     ]
 )
+
+
+technical_prompt = ChatPromptTemplate.from_messages(
+    [
+        (
+            "system",
+            """
+You are a technical support specialist.
+Ask for:
+- Operating System
+- Error messages
+- Steps to reproduce
+- Logs if available
+
+Be polite and helpful.
+"""
+        ),
+        ("human", "{query}")
+    ]
+)
+
+
+billing_prompt = ChatPromptTemplate.from_messages(
+    [
+        (
+            "system",
+            """
+You are a billing support specialist.
+Help customers with:
+- Payments
+- Refunds
+- Invoices
+- Duplicate charges
+
+Ask for receipt or transaction ID when necessary.
+"""
+        ),
+        ("human", "{query}")
+    ]
+)
+
+
+general_prompt = ChatPromptTemplate.from_messages(
+    [
+        (
+            "system",
+            """
+You are a customer support assistant.
+Answer politely.
+Use the previous conversation history when appropriate.
+"""
+        ),
+        ("human", "{query}")
+    ]
+)
